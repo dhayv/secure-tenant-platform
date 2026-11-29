@@ -1,0 +1,19 @@
+# Limits workloads to tenant-* destinations and permits Namespace resources.
+# This shared project does not bind each application to one specific tenant.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: tenants
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  description: Per-tenant workloads
+  sourceRepos:
+    - {{ .Values.repoURL | quote }}
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: "tenant-*"
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace

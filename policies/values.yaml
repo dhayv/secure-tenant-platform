@@ -1,0 +1,10 @@
+# Audit reports violations; Deny rejects them.
+mode: Audit
+
+image:
+  # Registry path tenants are allowed to run, without a tag.
+  repository: 000000000000.dkr.ecr.us-east-1.amazonaws.com/example
+
+signer:
+  issuer: https://token.actions.githubusercontent.com
+  subject: https://github.com/example-owner/example-repo/.github/workflows/release.yml@refs/heads/main

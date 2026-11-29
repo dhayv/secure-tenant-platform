@@ -1,0 +1,122 @@
+replicaCount: 1
+
+# Override the local image with the published ECR repository and commit tag.
+image:
+  repository: lab-api
+  pullPolicy: IfNotPresent
+  tag: "local"
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  automount: false
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1001
+  runAsGroup: 1001
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  capabilities:
+    drop:
+    - ALL
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+  runAsUser: 1001
+  allowPrivilegeEscalation: false
+
+service:
+  type: ClusterIP
+  port: 8000
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: chart-example.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+
+# Requires an installed Gateway API controller.
+httpRoute:
+  enabled: false
+  annotations: {}
+  parentRefs:
+  - name: gateway
+    sectionName: http
+  hostnames:
+  - chart-example.local
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /
+
+# Tenant quotas require explicit requests and limits; the ApplicationSet supplies them.
+resources: {}
+
+livenessProbe:
+  httpGet:
+    path: /health
+    port: http
+readinessProbe:
+  httpGet:
+    path: /health
+    port: http
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 100
+  targetCPUUtilizationPercentage: 80
+
+volumes: []
+
+volumeMounts: []
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
+# Must match the port on which the image listens, independent of the Service port.
+containerPort: 8000
+
+# Create this Secret separately in the release namespace. Never put keys in values.
+auth:
+  existingSecret: fastapi-auth
+  secretKey: TENANT_API_KEYS
+
+networkPolicy:
+  enabled: true
+  # HTTP ingress is allowed from same-namespace pods labeled
+  # fastapi-client: <Helm release name>. All other ingress is denied unless
+  # allowed by additionalIngress or another policy selecting these pods.
+  additionalIngress: []
+  # Default egress permits only DNS to CoreDNS in kube-system.
+  additionalEgress: []
+
+# Per-tenant namespace, quota and default-deny network policy. Enabled by the
+# Argo CD ApplicationSet; leave off for a plain `helm install`.
+tenant:
+  enabled: false
+  quota:
+    requests.cpu: "1"
+    requests.memory: 1Gi
+    limits.cpu: "2"
+    limits.memory: 2Gi
+    pods: "10"

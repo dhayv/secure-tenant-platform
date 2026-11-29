@@ -1,0 +1,45 @@
+# Terraform working directories and local state
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# Local Terraform plan artifacts can contain sensitive values
+*.tfplan
+
+# macOS metadata
+.DS_Store
+
+# Terraform crash and override files
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Local CLI configuration
+.terraformrc
+terraform.rc
+
+# Python environments, caches, and local secrets
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+
+# Local browser-automation scratch files
+.playwright-mcp/
+
+# Local interview and design drafts
+/prototype/
+
+# Local tool caches and credentials
+.ruff_cache/
+.coverage
+htmlcov/
+.aws/
+*.pem
+*.key

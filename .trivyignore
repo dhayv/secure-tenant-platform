@@ -1,0 +1,17 @@
+# Suppressed misconfiguration IDs. Review dates are checked manually.
+# Other findings are subject to each workflow's severity and scanner settings.
+
+# EKS API endpoint has public access enabled.
+# Why accepted: access is limited to an explicit CIDR allowlist
+# (endpoint_public_access_cidrs) and private access is also on. Deployments are
+# pull-based, so no pipeline reaches the endpoint. Remove once admin access goes
+# through SSM or a VPN and the endpoint can be private-only.
+# Review by: 2027-02-28
+AWS-0040
+
+# Node security group allows all outbound traffic.
+# Why accepted: nodes sit in private subnets and reach ECR, STS and the EKS API
+# through the NAT gateway. Pod-level egress is restricted by NetworkPolicy.
+# Remove once VPC endpoints are in place and egress can be narrowed.
+# Review by: 2027-02-28
+AWS-0104

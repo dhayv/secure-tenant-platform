@@ -1,0 +1,40 @@
+# Applied after Kyverno (wave 1) because the policy types do not exist until
+# its chart is installed.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: policies
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: platform
+  source:
+    repoURL: {{ .Values.repoURL | quote }}
+    targetRevision: {{ .Values.targetRevision | quote }}
+    path: policies
+    helm:
+      valuesObject:
+        mode: {{ .Values.policyMode | quote }}
+        image:
+          repository: {{ .Values.image.repository | quote }}
+        signer:
+          issuer: {{ .Values.signer.issuer | quote }}
+          subject: {{ .Values.signer.subject | quote }}
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kyverno
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - SkipDryRunOnMissingResource=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 20s
+        factor: 2
+        maxDuration: 3m

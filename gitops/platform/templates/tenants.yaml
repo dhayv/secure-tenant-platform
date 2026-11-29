@@ -1,0 +1,53 @@
+# One Application per tenant, generated from the tenants list in values.yaml.
+# Each deploys the same chart into its own namespace under the restricted
+# "tenants" project.
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: tenants
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - list:
+        elements:
+          {{- range .Values.tenants }}
+          - name: {{ .name | quote }}
+          {{- end }}
+  template:
+    metadata:
+      name: {{ "{{ .name }}" | quote }}
+      labels:
+        platform/tenant: {{ "{{ .name }}" | quote }}
+    spec:
+      project: tenants
+      source:
+        repoURL: {{ .Values.repoURL | quote }}
+        targetRevision: {{ .Values.targetRevision | quote }}
+        path: helm/fastapi
+        helm:
+          releaseName: api
+          valuesObject:
+            image:
+              repository: {{ .Values.image.repository | quote }}
+              tag: {{ .Values.image.tag | quote }}
+            tenant:
+              enabled: true
+            # Required: the tenant quota rejects pods with no requests/limits.
+            resources:
+              requests:
+                cpu: 100m
+                memory: 128Mi
+              limits:
+                cpu: 500m
+                memory: 256Mi
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: {{ "{{ .name }}" | quote }}
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true

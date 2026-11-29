@@ -1,0 +1,36 @@
+# Checks registry sources independently of Kyverno.
+# Deny mode blocks images outside the configured repository in tenant namespaces.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: tenant-registry-allowlist
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  variables:
+    - name: allImages
+      expression: >-
+        object.spec.containers.map(c, c.image) +
+        (has(object.spec.initContainers) ? object.spec.initContainers.map(c, c.image) : []) +
+        (has(object.spec.ephemeralContainers) ? object.spec.ephemeralContainers.map(c, c.image) : [])
+  validations:
+    - expression: >-
+        variables.allImages.all(i, i.startsWith({{ printf "%s:" .Values.image.repository | quote }}) || i.startsWith({{ printf "%s@" .Values.image.repository | quote }}))
+      message: Tenant pods may only run images from the platform registry.
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: tenant-registry-allowlist
+spec:
+  policyName: tenant-registry-allowlist
+  validationActions: [{{ .Values.mode }}]
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        platform/tenant: "true"

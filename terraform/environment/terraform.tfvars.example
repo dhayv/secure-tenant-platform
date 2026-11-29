@@ -1,0 +1,13 @@
+aws_region   = "us-east-1"
+project_name = "eks-operations-foundation"
+environment  = "dev"
+owner        = "platform-team"
+
+cluster_admin_role_arn = "arn:aws:iam::123456789012:role/eks-platform-admin"
+
+# Replace this documentation-only CIDR with the trusted public egress address
+# used by administrators or the CI/CD runner.
+endpoint_public_access_cidrs = ["192.0.2.10/32"]
+
+# Exact OIDC subject of the release workflow (see variable description).
+github_oidc_subjects = ["repo:example-owner/example-repo:environment:production"]

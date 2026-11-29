@@ -1,0 +1,8 @@
+aws_region   = "us-east-1"
+project_name = "eks-operations-foundation"
+
+# From `terraform -chdir=terraform/environment output`
+cluster_name        = "eks-operations-foundation-dev"
+ecr_repository_name = "eks-operations-foundation-dev-ecr"
+
+gitops_repo_url = "https://github.com/example-owner/example-repo.git"

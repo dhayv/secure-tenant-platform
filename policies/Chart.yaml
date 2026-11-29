@@ -1,0 +1,5 @@
+apiVersion: v2
+name: policies
+description: Admission policies for the cluster. Rendered by Argo CD with values from gitops/platform.
+type: application
+version: 0.1.0

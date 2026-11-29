@@ -1,0 +1,91 @@
+# Publishes images on main using the production environment.
+# This workflow runs independently of CI and has no Kubernetes API permissions.
+name: release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - app/**
+      - .github/workflows/release.yml
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false # never cancel a half-finished release
+
+jobs:
+  image:
+    name: Build, scan, sign and attest
+    runs-on: ubuntu-latest
+    environment: production # the AWS role trusts only this environment
+    permissions:
+      contents: read
+      id-token: write # AWS OIDC login and keyless signing
+      attestations: write # build provenance
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: app
+          push: true
+          # ECR tags are immutable, so the commit SHA is the tag.
+          tags: ${{ steps.ecr.outputs.registry }}/${{ vars.ECR_REPO }}:${{ github.sha }}
+
+      # Everything below refers to the image by digest, so the scan, SBOM,
+      # signature and provenance all describe the same bytes.
+      - name: Set image reference by digest
+        run: echo "IMAGE=${{ steps.ecr.outputs.registry }}/${{ vars.ECR_REPO }}@${{ steps.build.outputs.digest }}" >> "$GITHUB_ENV"
+
+      # A failed scan stops signing. Admission rejection also requires Deny mode.
+      - name: Scan the pushed image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Generate SBOM
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          image: ${{ env.IMAGE }}
+          format: cyclonedx-json
+          output-file: sbom.cdx.json
+
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Sign the image and attach the SBOM
+        run: |
+          cosign sign --yes "$IMAGE"
+          cosign attest --yes --type cyclonedx --predicate sbom.cdx.json "$IMAGE"
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-name: ${{ steps.ecr.outputs.registry }}/${{ vars.ECR_REPO }}
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
+
+      - name: Summary
+        run: |
+          {
+            echo "### Released image"
+            echo ""
+            echo "\`$IMAGE\`"
+          } >> "$GITHUB_STEP_SUMMARY"

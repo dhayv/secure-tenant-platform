@@ -1,0 +1,9 @@
+# Ignore everything
+*
+
+# Allow only specific files and folders
+!main.py
+!pyproject.toml
+!uv.lock
+!README.md
+!.python-version

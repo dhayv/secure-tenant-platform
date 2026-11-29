@@ -1,0 +1,55 @@
+# Checks release-workflow signatures. Audit reports violations; Deny rejects them.
+# Based on kyverno/policies other-ivpol/verify-cosign-keyless.
+apiVersion: policies.kyverno.io/v1
+kind: ImageValidatingPolicy
+metadata:
+  name: verify-signed-images
+  annotations:
+    policies.kyverno.io/title: Verify release-workflow signatures
+    policies.kyverno.io/category: Software Supply Chain Security
+    policies.kyverno.io/severity: high
+    policies.kyverno.io/subject: Pod
+    policies.kyverno.io/description: >-
+      Images from the platform registry must carry a Cosign keyless signature
+      made by the release workflow on the main branch, recorded in the public
+      transparency log. Matching images are pinned to their digest.
+spec:
+  validationActions: [{{ .Values.mode }}]
+  # Audit must never block a deploy; Deny must fail closed.
+  failurePolicy: {{ ternary "Fail" "Ignore" (eq .Values.mode "Deny") }}
+  webhookConfiguration:
+    timeoutSeconds: 30
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  matchImageReferences:
+    - glob: {{ printf "%s*" .Values.image.repository | quote }}
+  # Read signatures from private ECR using the pod's AWS identity.
+  credentials:
+    providers:
+      - amazon
+  validationConfigurations:
+    mutateDigest: true
+    verifyDigest: false
+    required: true
+  attestors:
+    - name: release
+      cosign:
+        keyless:
+          identities:
+            - issuer: {{ .Values.signer.issuer | quote }}
+              subject: {{ .Values.signer.subject | quote }}
+        ctlog:
+          url: https://rekor.sigstore.dev
+  variables:
+    - name: allImages
+      expression: >-
+        images.?containers.orValue([]) + images.?initContainers.orValue([]) +
+        images.?ephemeralContainers.orValue([])
+  validations:
+    - expression: >-
+        variables.allImages.map(image, verifyImageSignatures(image, [attestors.release])).all(count, count > 0)
+      message: Image must be signed by the release workflow on main.

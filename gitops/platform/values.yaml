@@ -1,0 +1,28 @@
+# Platform sources, image selection, signer identity, and tenant list.
+
+# This repository (Argo CD reads the chart and policies from it).
+repoURL: https://github.com/dhayv/secure-tenant-platform.git
+targetRevision: main
+
+# Image every tenant runs. The release workflow prints these values.
+# ECR tags are immutable and the tag is the commit SHA.
+image:
+  repository: REPLACE_ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/REPLACE_ECR_REPO
+  tag: REPLACE_COMMIT_SHA
+
+# The only identity whose signature is trusted: the release workflow on main.
+signer:
+  issuer: https://token.actions.githubusercontent.com
+  subject: https://github.com/dhayv/secure-tenant-platform/.github/workflows/release.yml@refs/heads/main
+
+# Audit reports violations without blocking. Switch to Deny once the report
+# shows the signed image passing.
+policyMode: Audit
+
+kyverno:
+  chartVersion: 3.10.0
+
+# Each entry creates an Application; provision its authentication Secret separately.
+tenants:
+  - name: tenant-a
+  - name: tenant-b

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: platform
+description: Everything Argo CD installs into the cluster, in order. Edit values.yaml, not the templates.
+type: application
+version: 0.1.0
