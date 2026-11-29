@@ -55,7 +55,7 @@ Plan files can contain sensitive values. Investigate unexpected deletions or rep
 
 ## Release and deployment
 
-CI runs tenant tests, secret scanning, Terraform validation, Helm linting, configuration scanning, and a container build/scan/install check in Kind. The release workflow publishes a commit-tagged image to ECR, scans its digest, then signs it and attaches an SBOM and provenance.
+CI runs tenant tests, secret scanning, CodeQL analysis of Python, Terraform validation, Helm linting, configuration scanning, and a container build/scan/install check in Kind. CodeQL and Trivy configuration findings are uploaded to GitHub code scanning as separate analyses. The release workflow publishes a commit-tagged image to ECR, scans its digest, then signs it and attaches an SBOM and provenance.
 
 Configure the GitHub `production` environment, deployment-branch restrictions, and the `AWS_ROLE_ARN`, `AWS_REGION`, and `ECR_REPO` variables before enabling releases. An environment-based OIDC subject does not itself restrict which branches can use that environment.
 
@@ -65,7 +65,7 @@ After provisioning the foundation, configure and review `terraform/addons` to bo
 
 - Release runs independently of CI. It does not yet require all CI jobs to pass before publishing or signing.
 - Admission policies default to `Audit`; they do not reject violations until configured for `Deny`.
-- CI does not yet run SAST. Image scans exclude vulnerabilities without fixes. Exceptions in `.trivyignore` have manual review dates.
+- CodeQL reports findings to GitHub code scanning; merge blocking requires repository rules for code scanning results. Image scans exclude vulnerabilities without fixes. Exceptions in `.trivyignore` have manual review dates.
 - The Kind job checks the application chart's rollout. It does not test the full GitOps platform, admission rejection, tenant-mode deployment, or network isolation.
 - API tests cover authorization against sample data. They do not establish database isolation or AI security.
 

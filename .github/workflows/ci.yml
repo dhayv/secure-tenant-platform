@@ -55,6 +55,27 @@ jobs:
       - run: uv sync --locked
       - run: uv run pytest
 
+  codeql:
+    name: CodeQL (Python)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2 # v4.38.2
+        with:
+          languages: python
+          build-mode: none
+      - name: Analyze Python and upload results
+        uses: github/codeql-action/analyze@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2 # v4.38.2
+        with:
+          category: /language:python
+
   iac:
     name: Terraform and Helm checks
     runs-on: ubuntu-latest
@@ -66,12 +87,13 @@ jobs:
         with:
           persist-credentials: false
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: "1.14.7"
       - run: make fmt-check init-validate validate
       - run: helm lint helm/fastapi gitops/platform policies
       - name: Scan Terraform, Helm and Dockerfile for misconfigurations
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          terraform_version: "1.14.7"
           scan-type: config
           scan-ref: .
           skip-dirs: terraform/environment/.terraform,terraform/bootstrap/.terraform,terraform/addons/.terraform,prototype
@@ -79,7 +101,7 @@ jobs:
           format: sarif
           output: iac.sarif
           exit-code: "1"
-      - if: always()
+      - if: always() && hashFiles('iac.sarif') != ''
         uses: github/codeql-action/upload-sarif@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2 # v4.38.2
         with:
           sarif_file: iac.sarif
