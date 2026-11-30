@@ -2,7 +2,10 @@
 
 A DevSecOps lab for a tenant-scoped FastAPI service on Amazon EKS. Terraform provisions the infrastructure, GitHub Actions builds and signs images, and Argo CD deploys Helm charts. Admission policies check image sources and signatures.
 
-The application uses in-memory documents and static tenant API keys. Model training, inference, and air-gapped packaging are outside the current implementation.
+The application uses in-memory documents and static tenant API keys. A synthetic
+ticket classifier exercises data screening, evaluation, signed model publishing
+and authenticated inference. See [the model lane](model/README.md) for its limits.
+Air-gapped packaging is not implemented.
 
 ## Repository layout
 
@@ -66,9 +69,9 @@ See [release setup, verification, and rollback](docs/release.md) for the output 
 ## Current limitations
 
 - Production deployment and rollback require a running Argo CD installation and reviewed promotion PRs. The lab has one deployment environment; separate staging is not provisioned.
-- Admission policies default to `Audit`; they do not reject violations until configured for `Deny`.
+- The `policies` chart defaults to `Audit`. The platform overrides it with `policyMode: Deny` in `gitops/platform/values.yaml`; installing the chart on its own reports violations without rejecting them.
 - CodeQL reports findings to GitHub code scanning; merge blocking requires repository rules for code scanning results. Image scans exclude vulnerabilities without fixes. Exceptions in `.trivyignore` have manual review dates.
-- The Kind job checks rollout and live API authorization. It does not test the full GitOps platform, admission rejection, or network isolation.
+- The Kind job checks rollout, live API authorization, model inference, rejected model-digest changes and rollback. It does not test the full GitOps platform, signature admission rejection, or network isolation.
 - API tests cover authorization against sample data. They do not establish database isolation or AI security.
 
 Before treating a release as deployment-ready, verify its signature and provenance, test rejected images in Deny mode, and exercise allowed and blocked network traffic. Passing lint or rendering checks does not establish runtime enforcement.

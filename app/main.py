@@ -1,12 +1,15 @@
 import json
 import os
 import secrets
+from pathlib import Path
 from contextlib import asynccontextmanager
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+
+from model_runtime import Model
 
 
 class Document(BaseModel):
@@ -49,6 +52,12 @@ def load_api_keys() -> dict[str, str]:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.api_keys = load_api_keys()
+    directory = Path(os.environ.get("MODEL_DIRECTORY", "/app/model-bundle"))
+    digest = os.environ.get("MODEL_DIGEST", "")
+    app.state.model = None
+    # A bundled release cannot silently start in document-only mode.
+    if digest or directory.exists():
+        app.state.model = Model(directory, digest)
     yield
 
 
@@ -76,6 +85,27 @@ def authenticated_tenant(
 
 
 Tenant = Annotated[str, Depends(authenticated_tenant)]
+
+
+class Classification(BaseModel):
+    text: str = Field(min_length=1, max_length=500)
+
+
+def loaded_model(request: Request) -> Model:
+    if request.app.state.model is None:
+        raise HTTPException(status_code=503, detail="Model is not configured")
+    return request.app.state.model
+
+
+@app.get("/model")
+def model_info(request: Request, tenant: Tenant):
+    return loaded_model(request).info()
+
+
+@app.post("/classify")
+def classify(body: Classification, request: Request, tenant: Tenant):
+    model = loaded_model(request)
+    return {"tenant_id": tenant, "label": model.classify(body.text), "model_digest": model.digest}
 
 
 @app.get("/health")

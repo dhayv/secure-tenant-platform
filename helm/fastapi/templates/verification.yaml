@@ -72,6 +72,8 @@ spec:
             requests: {cpu: 50m, memory: 64Mi}
             limits: {cpu: 100m, memory: 128Mi}
           env:
+            - name: MODEL_DIGEST
+              value: {{ .Values.model.digest | quote }}
             - name: API_URL
               value: http://{{ include "fastapi.fullname" . }}:{{ .Values.service.port }}
             - name: TENANT_API_KEYS

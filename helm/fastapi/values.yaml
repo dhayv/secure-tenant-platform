@@ -124,3 +124,8 @@ tenant:
 
 verification:
   enabled: false
+
+# Must match the verified model bundled into the signed application image.
+# Empty permits document-only local images; a bundled image refuses an empty digest.
+model:
+  digest: ""

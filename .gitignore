@@ -43,3 +43,6 @@ htmlcov/
 .aws/
 *.pem
 *.key
+
+# Verified model files are assembled by the release job, not committed.
+/app/model-bundle/

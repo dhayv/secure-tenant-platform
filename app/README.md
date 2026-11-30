@@ -55,3 +55,15 @@ uv run python -m pytest -q
 ```
 
 Tests cover public health, missing/invalid credentials, both directions of tenant isolation, forged tenant selectors, missing documents, tenants with no documents, and missing or invalid server configuration.
+## Model inference
+
+Released images include a model verified during packaging. Set `MODEL_DIGEST` to
+the approved OCI model digest; the Helm release supplies it automatically.
+Startup fails if the bundle is missing, changed or belongs to another digest.
+`GET /model` returns the loaded digest, weights hash and source commit.
+`POST /classify` accepts `{"text":"refund invoice"}` (1–500 characters) and returns
+the label, authenticated tenant and loaded model digest. Both require the same
+Bearer token as document access. Input text is neither stored nor used for training.
+
+Local images without a bundle retain document-only mode; model routes return 503.
+The classifier is shared synthetic data, not a tenant-specific trained model.

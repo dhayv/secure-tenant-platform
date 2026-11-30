@@ -30,6 +30,13 @@ Missing artifacts, mismatched commits, and non-ancestor force-push bases fail cl
 Application/chart/release changes publish a new image;
 GitOps-only promotion and rollback changes do not create another release.
 
+The model build runs first without cloud or signing credentials. Publishing signs
+the gated model and attests its ML-BOM. The image job verifies both with the exact
+release workflow identity and GitHub OIDC issuer, checks the source commit,
+evaluation approval, weights hash and dataset-manifest hash, and bundles those
+files into the image. A failed verification stops the image build and promotion.
+The image is then scanned and signed as before. No model download happens in EKS.
+
 Every build attempt gets a unique commit/run/attempt tag to accommodate immutable
 ECR tags. Trivy must pass before signing. The SBOM, signature, and provenance use
 the built digest. A separate job opens a promotion PR containing the repository,
@@ -47,6 +54,10 @@ promotion, the existing values.yaml image and revision remain the fallback.
 Argo's PostSync Job uses the same image and Secret to verify health, unauthenticated
 rejection, own-document access, and rejection of other-tenant and nonexistent IDs.
 It has restricted pod permissions, resource limits, and scoped network egress.
+For model releases it also checks authenticated `/model` against the approved
+digest and calls `/classify` with a known billing example. The API reports the
+model loaded into memory, not the pod annotation. A missing bundle, mismatched
+digest or changed bundled file prevents application startup.
 A failed check marks synchronization failed; it does not automatically roll back.
 Do a full sync rather than a selective sync, which does not execute hooks.
 
@@ -72,7 +83,9 @@ kubectl -n tenant-a logs job/api-fastapi-verify
 ## Rollback
 
 Open a PR restoring `gitops/platform/release.json` from the previous successful
-promotion. Restore the whole record so the chart source and image stay paired:
+promotion. Restore the whole record so the chart source, image and model digest
+stay paired. The previous image contains the previous model; changing only the
+model digest deliberately fails startup:
 
 ```sh
 git switch -c rollback/previous-release
@@ -88,6 +101,21 @@ After review and merge, Argo reconciles and runs verification again. Do not use
 previous images available in ECR. Rolling back the first promotion returns to
 legacy tag-based configuration, so record a verified digest baseline first.
 Database migration rollback is outside this in-memory sample's scope.
+
+The disposable Kind CI test uses `helm rollback` because Argo does not own that
+test cluster. It checks a failed model-digest rollout and successful recovery.
+Application tests also replace one known classifier with another and restore it,
+asserting the loaded digest and prediction at each step. These are local/CI
+demonstrations, not evidence of a completed production rollback.
+
+## Disconnected deployment
+
+Zarf can later transport the signed application image (including its verified
+model), charts and dependencies. It does not replace these security gates.
+Before claiming air-gap support, package and test admission-policy dependencies,
+image signatures, verification trust material and the GitOps source in a network
+with external access disabled. Mirroring the image alone is insufficient.
+See [Zarf packages](https://docs.zarf.dev/ref/packages/).
 
 ## Scope
 

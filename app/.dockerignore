@@ -3,6 +3,9 @@
 
 # Allow only specific files and folders
 !main.py
+!model_runtime.py
+!model-bundle/
+!model-bundle/**
 !pyproject.toml
 !uv.lock
 !README.md

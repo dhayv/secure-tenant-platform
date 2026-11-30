@@ -16,6 +16,7 @@ ISO references are at category level and have not been reviewed by an auditor.
 | Safe model format and scan | `model/modelsec/artifact.py` | CI job log; test with a pickle payload | LLM03 Supply Chain | AML.T0011.000 | MANAGE | A.8.28 secure coding |
 | Evaluation before promotion | `model/modelsec/evaluate.py` | `evaluation.json` stored in the model artifact | LLM04, LLM09 Misinformation | AML.T0031 | MEASURE | CC8 |
 | Model signature and ML-BOM | `.github/workflows/release.yml` (`model` job) | Signature and CycloneDX attestation in ECR and the public transparency log | LLM03 | AML.T0010, AML.T0018 | GOVERN, MANAGE | A.8.24 use of cryptography |
+| Verified model consumption | `scripts/bundle-model.py`, `app/model_runtime.py` | Packaging verification; startup rejection tests; authenticated loaded digest and PostSync inference check | LLM03, LLM04 | AML.T0010, AML.T0018 | MEASURE, MANAGE | CC8; A.8.24 |
 | Image scan, SBOM, signature, provenance | `.github/workflows/release.yml` (`image` job) | Attestations in ECR; scan results in the Security tab | LLM03 | AML.T0010 | MANAGE | A.8.8 technical vulnerabilities; A.8.25 secure development |
 | Promotion by digest through a reviewed PR | `scripts/promote-release.py`, `gitops/platform/release.json` | Merged pull requests; rollback is a revert | LLM03, LLM04 | AML.T0018 | GOVERN, MANAGE | CC8; A.8.32 change management |
 | Signature enforced at admission | `policies/templates/verify-signed-images.yaml` | Kyverno policy reports; denied requests | LLM03 | AML.T0010 | MANAGE | CC6; CC7 |

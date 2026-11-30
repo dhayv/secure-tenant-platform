@@ -11,6 +11,11 @@
 {{- fail "release.json imageDigest must be a sha256 digest" -}}
 {{- end -}}
 {{- $_ := required "release.json requires imageRepository" $release.imageRepository -}}
+{{- with $release.modelDigest -}}
+{{- if not (regexMatch "^sha256:[a-f0-9]{64}$" .) -}}
+{{- fail "release.json modelDigest must be a sha256 digest" -}}
+{{- end -}}
+{{- end -}}
 {{- end -}}
 {{- $release | toJson -}}
 {{- end -}}
