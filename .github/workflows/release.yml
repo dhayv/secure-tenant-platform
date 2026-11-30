@@ -1,13 +1,11 @@
-# Publishes images on main using the production environment.
-# This workflow runs independently of CI and has no Kubernetes API permissions.
+# Releases only commits whose main-branch CI run succeeded.
 name: release
 
 on:
-  push:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
     branches: [main]
-    paths:
-      - app/**
-      - .github/workflows/release.yml
 
 permissions: {}
 
@@ -16,11 +14,43 @@ concurrency:
   cancel-in-progress: false # never cancel a half-finished release
 
 jobs:
+  eligible:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.sha == github.event.workflow_run.head_sha &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      publish: ${{ steps.changes.outputs.publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Read push metadata from the successful CI run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name release-context --dir "$RUNNER_TEMP/release-context"
+      - id: changes
+        name: Check all changes in the push
+        env:
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: python3 scripts/release-paths.py "$RUNNER_TEMP/release-context/release-context.json" >> "$GITHUB_OUTPUT"
+
   image:
     name: Build, scan, sign and attest
     runs-on: ubuntu-latest
-    # Skip until the AWS role exists and the repository variables are set.
-    if: vars.AWS_ROLE_ARN != '' && vars.AWS_REGION != '' && vars.ECR_REPO != ''
+    needs: eligible
+    if: needs.eligible.outputs.publish == 'true'
+    outputs:
+      repository: ${{ steps.reference.outputs.repository }}
+      digest: ${{ steps.build.outputs.digest }}
     environment: production # the AWS role trusts only this environment
     permissions:
       contents: read
@@ -30,6 +60,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Check release configuration
+        env:
+          ROLE: ${{ vars.AWS_ROLE_ARN }}
+          REGION: ${{ vars.AWS_REGION }}
+          REPOSITORY: ${{ vars.ECR_REPO }}
+        run: |
+          test -n "$ROLE" && test -n "$REGION" && test -n "$REPOSITORY" || { echo "Set AWS_ROLE_ARN, AWS_REGION and ECR_REPO in the production environment"; exit 1; }
 
       - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
@@ -46,13 +85,19 @@ jobs:
         with:
           context: app
           push: true
-          # ECR tags are immutable, so the commit SHA is the tag.
-          tags: ${{ steps.ecr.outputs.registry }}/${{ vars.ECR_REPO }}:${{ github.sha }}
+          # Each attempt has a unique immutable tag; deployment uses the digest.
+          tags: ${{ steps.ecr.outputs.registry }}/${{ vars.ECR_REPO }}:${{ github.event.workflow_run.head_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       # Everything below refers to the image by digest, so the scan, SBOM,
       # signature and provenance all describe the same bytes.
       - name: Set image reference by digest
-        run: echo "IMAGE=${{ steps.ecr.outputs.registry }}/${{ vars.ECR_REPO }}@${{ steps.build.outputs.digest }}" >> "$GITHUB_ENV"
+        id: reference
+        env:
+          REPOSITORY: ${{ steps.ecr.outputs.registry }}/${{ vars.ECR_REPO }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          echo "IMAGE=$REPOSITORY@$DIGEST" >> "$GITHUB_ENV"
+          echo "repository=$REPOSITORY" >> "$GITHUB_OUTPUT"
 
       # A failed scan stops signing. Admission rejection also requires Deny mode.
       - name: Scan the pushed image
@@ -91,3 +136,23 @@ jobs:
             echo ""
             echo "\`$IMAGE\`"
           } >> "$GITHUB_STEP_SUMMARY"
+
+  promote:
+    name: Propose GitOps deployment
+    needs: image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write # Explicit CI dispatch for the bot-created promotion PR.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Open promotion PR and run its checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+          IMAGE_REPOSITORY: ${{ needs.image.outputs.repository }}
+          IMAGE_DIGEST: ${{ needs.image.outputs.digest }}
+        run: python3 scripts/promote-release.py

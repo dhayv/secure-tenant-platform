@@ -30,8 +30,9 @@ From the repository root, set the image repository and tag to the image you push
 helm upgrade --install fastapi ./helm/fastapi --namespace lab \
   --set-string image.repository="$ECR_REPOSITORY_URL" \
   --set-string image.tag="$IMAGE_TAG" \
+  --set verification.enabled=true \
   --wait --timeout 5m
-helm test fastapi --namespace lab --logs
+helm test fastapi --namespace lab
 ```
 
 Override `auth.existingSecret` and `auth.secretKey` when using another Secret. Restart the Deployment after rotating the Secret because environment variables are read at container startup.
@@ -81,3 +82,8 @@ After deployment, verify that an unlabeled client pod cannot reach the API, whil
 The Argo CD ApplicationSet enables `tenant.enabled`, which creates a restricted namespace, ResourceQuota, and namespace-wide default-deny policy. Supply resource requests and limits and an authentication Secret for each tenant. The standalone installation commands above use `tenant.enabled=false`.
 
 The BusyBox Helm test is intended for the standalone chart. It lacks the security settings and resource limits required by tenant mode, and namespace-wide default-deny rules require explicit client egress allowances. The registry allowlist also excludes BusyBox when enforced. Tenant-mode smoke tests need an approved test image and matching security, resource, and network settings.
+
+Deploy by digest with `--set-string image.digest=sha256:...`; it takes precedence over `image.tag`.
+Enable `verification.enabled` to run health and tenant-authorization checks with
+`helm test RELEASE`. Argo CD runs the same Job as a PostSync hook. See
+[release and rollback](../../docs/release.md).

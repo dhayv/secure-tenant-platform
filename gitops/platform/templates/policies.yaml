@@ -1,3 +1,4 @@
+{{- $release := include "platform.release" . | fromJson -}}
 # Applied after Kyverno (wave 1) because the policy types do not exist until
 # its chart is installed.
 apiVersion: argoproj.io/v1alpha1
@@ -19,7 +20,7 @@ spec:
       valuesObject:
         mode: {{ .Values.policyMode | quote }}
         image:
-          repository: {{ .Values.image.repository | quote }}
+          repository: {{ ($release.imageRepository | default .Values.image.repository) | quote }}
         signer:
           issuer: {{ .Values.signer.issuer | quote }}
           subject: {{ .Values.signer.subject | quote }}

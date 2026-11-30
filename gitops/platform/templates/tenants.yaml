@@ -1,3 +1,4 @@
+{{- $release := include "platform.release" . | fromJson -}}
 # One Application per tenant, generated from the tenants list in values.yaml.
 # Each deploys the same chart into its own namespace under the restricted
 # "tenants" project.
@@ -26,14 +27,17 @@ spec:
       project: tenants
       source:
         repoURL: {{ .Values.repoURL | quote }}
-        targetRevision: {{ .Values.targetRevision | quote }}
+        targetRevision: {{ ($release.sourceCommit | default .Values.targetRevision) | quote }}
         path: helm/fastapi
         helm:
           releaseName: api
           valuesObject:
             image:
-              repository: {{ .Values.image.repository | quote }}
+              repository: {{ ($release.imageRepository | default .Values.image.repository) | quote }}
               tag: {{ .Values.image.tag | quote }}
+              digest: {{ $release.imageDigest | default "" | quote }}
+            verification:
+              enabled: true
             tenant:
               enabled: true
             # Required: the tenant quota rejects pods with no requests/limits.

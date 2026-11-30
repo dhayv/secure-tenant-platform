@@ -4,11 +4,11 @@
 repoURL: https://github.com/dhayv/secure-tenant-platform.git
 targetRevision: main
 
-# Image every tenant runs. The release workflow prints these values.
-# ECR tags are immutable and the tag is the commit SHA.
+# Initial image before the first promotion. release.json overrides this image
+# and pins the application chart revision after a promotion PR is merged.
 image:
-  repository: REPLACE_ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/REPLACE_ECR_REPO
-  tag: REPLACE_COMMIT_SHA
+  repository: 637423581329.dkr.ecr.us-east-1.amazonaws.com/aws-eks-ops-foundation-dev-ecr
+  tag: d982d8c319ed1edff032f9ab48f178121ea121c3
 
 # The only identity whose signature is trusted: the release workflow on main.
 signer:

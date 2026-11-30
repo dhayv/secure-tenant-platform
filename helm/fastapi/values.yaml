@@ -2,9 +2,10 @@ replicaCount: 1
 
 # Override the local image with the published ECR repository and commit tag.
 image:
-  repository: lab-api
+  repository: 637423581329.dkr.ecr.us-east-1.amazonaws.com/aws-eks-ops-foundation-dev-ecr
+  digest: "" # When set, takes precedence over tag.
   pullPolicy: IfNotPresent
-  tag: "local"
+  tag: d982d8c319ed1edff032f9ab48f178121ea121c3
 
 imagePullSecrets: []
 nameOverride: ""
@@ -120,3 +121,6 @@ tenant:
     limits.cpu: "2"
     limits.memory: 2Gi
     pods: "10"
+
+verification:
+  enabled: false

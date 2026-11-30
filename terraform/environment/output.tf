@@ -37,3 +37,8 @@ output "ecr_repository_name" {
   description = "Repository name to set as the ECR_REPO variable in GitHub"
   value       = module.ecr.repository_name
 }
+
+output "aws_region" {
+  description = "AWS region for release configuration"
+  value       = var.aws_region
+}
