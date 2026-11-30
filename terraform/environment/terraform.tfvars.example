@@ -11,3 +11,6 @@ endpoint_public_access_cidrs = ["192.0.2.10/32"]
 
 # Exact OIDC subject of the release workflow (see variable description).
 github_oidc_subjects = ["repo:example-owner/example-repo:environment:production"]
+
+# Throwaway environments only: lets `terraform destroy` remove the ECR repository with images in it.
+# ecr_force_delete = true

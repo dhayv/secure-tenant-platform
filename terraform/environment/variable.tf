@@ -53,3 +53,9 @@ variable "github_oidc_subjects" {
     error_message = "Each subject must start with \"repo:\" and contain no wildcards."
   }
 }
+
+variable "ecr_force_delete" {
+  description = "Let terraform destroy remove the ECR repository while it still holds images. Keep false outside throwaway environments."
+  type        = bool
+  default     = false
+}

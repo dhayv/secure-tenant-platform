@@ -6,7 +6,7 @@ module "this" {
   repository_name                 = var.ecr_name
   repository_image_tag_mutability = "IMMUTABLE"
   repository_image_scan_on_push   = true
-  repository_force_delete         = false
+  repository_force_delete         = var.force_delete
   # Registry Scanning Configuration
   manage_registry_scanning_configuration = true
   repository_encryption_type             = "AES256"

@@ -19,6 +19,8 @@ jobs:
   image:
     name: Build, scan, sign and attest
     runs-on: ubuntu-latest
+    # Skip until the AWS role exists and the repository variables are set.
+    if: vars.AWS_ROLE_ARN != '' && vars.AWS_REGION != '' && vars.ECR_REPO != ''
     environment: production # the AWS role trusts only this environment
     permissions:
       contents: read

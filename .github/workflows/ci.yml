@@ -98,6 +98,9 @@ jobs:
           scan-ref: .
           skip-dirs: terraform/environment/.terraform,terraform/bootstrap/.terraform,terraform/addons/.terraform,prototype
           severity: CRITICAL,HIGH
+          # Without this the action drops the severity filter for SARIF output
+          # and the job fails on LOW and MEDIUM findings.
+          limit-severities-for-sarif: true
           format: sarif
           output: iac.sarif
           exit-code: "1"

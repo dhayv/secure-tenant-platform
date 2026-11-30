@@ -8,3 +8,9 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "force_delete" {
+  description = "Delete the repository even if it still holds images. Only for throwaway environments."
+  type        = bool
+  default     = false
+}
