@@ -22,7 +22,7 @@ COPY . .
 FROM dhi.io/python:3.13-debian13
 
 WORKDIR /app
-COPY --from=build /app /app
+COPY --from=build --chown=65532:65532 /app /app
 
 # The image's built-in nonroot user; the Helm chart sets the same UID.
 USER 65532

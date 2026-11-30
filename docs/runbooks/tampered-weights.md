@@ -13,13 +13,18 @@ not be the one the release workflow produced.
 ## 1. Establish what is deployed (5 minutes)
 
 ```console
-# Model digest each tenant was promoted with
+# Intended model digest, not evidence of what the process loaded
 kubectl get pods -A -l app.kubernetes.io/name=fastapi \
   -o jsonpath='{range .items[*]}{.metadata.namespace}{"\t"}{.metadata.annotations.release\.platform/model-digest}{"\n"}{end}'
 
 # The promotion record and the pull request that set it
 git log -p --follow -- gitops/platform/release.json
 ```
+
+Compare the intended digest with authenticated `GET /model` from the tenant API.
+That endpoint reports the loaded model digest, weights SHA-256 and source commit.
+Keep credentials out of incident logs. Confirm a successful PostSync check for
+the release, and compare a known `/classify` request before and after recovery.
 
 ## 2. Verify the artifact
 
@@ -55,15 +60,20 @@ ML-BOM with Git. A mismatch means the model was built from data nobody reviewed.
    commit), or a direct push (check CloudTrail for the principal).
 2. Fix the cause, then rebuild from a reviewed commit so a new signed model and
    ML-BOM are produced. Promote through the normal pull request.
-3. Confirm tenants report the new digest (step 1).
+3. Confirm `/model` reports the restored digest and `/classify` returns the known
+   expected label. Check Argo health and PostSync success. The image and model
+   digest must be restored together; a mismatched pair cannot start.
 
 ## 5. Customer communication
 
-Record which tenants ran the digest and for how long (promotion merge time to
-revert time). That window, the verification output from step 2 and the root
-cause are what a customer security team will ask for.
+Record intended releases separately from observed loaded versions. Use retained
+deployment and verification evidence to bound the exposure window; merge times
+alone do not establish when a pod actually loaded a model. Record uncertainty
+where historical runtime evidence is missing.
 
 ## Limits of this runbook
 
-The cluster does not verify model signatures at admission, and nothing alerts on
-an unsigned model automatically. Detection today depends on someone running step 2.
+The release image job verifies model signatures before packaging; cluster
+admission verifies the containing image, and the app checks bundled hashes and
+the approved digest at startup. This is not independent runtime Cosign verification.
+There is no automated behavioral-abuse alerting or rehearsed EKS recovery evidence.

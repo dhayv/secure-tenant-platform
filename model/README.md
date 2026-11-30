@@ -1,6 +1,6 @@
 # Model lane
 
-Security gates for the path from tenant data to a deployed model. The model is
+Security gates for the path from reviewed synthetic data to a deployed model. The model is
 deliberately trivial (a small text classifier trained in NumPy on synthetic
 support tickets). The controls around it are the point.
 
@@ -33,6 +33,17 @@ uv run python -m modelsec.manifest              # after an intentional data chan
   position would run prompt-injection and leakage suites (garak, promptfoo).
 - **ModelScan does not parse safetensors**; it exits 3 (no scannable files) on a
   clean build. Its job here is to catch a code-capable file if one ever appears.
-- **The cluster does not load the model.** The promoted digest is recorded on the
-  tenant pods as an annotation; admission-time verification of model artifacts is
-  not implemented.
+- **Model consumption:** the image job verifies the model signature and ML-BOM
+  against the release workflow's exact identity, checks source and content hashes,
+  and bundles the files into the application image before signing that image.
+  The app checks file hashes and the approved model digest at startup, then serves
+  the classifier through authenticated `/classify` and reports loaded identity at
+  `/model`. Pods need no registry credentials or external connectivity.
+- **Trust boundary:** model signatures are verified during packaging, not by the
+  application. Runtime trust depends on signed-image admission in Deny mode,
+  protected release configuration and the read-only container filesystem. A
+  receipt alone is not a signature and must not be accepted from an arbitrary image.
+- **Tests:** the Kind job uses an explicitly unsigned synthetic fixture, tests
+  inference, rejects a mismatched digest and restores the previous Helm revision.
+  Production packaging has no unsigned mode. Local unit tests simulate Cosign
+  failures; actual keyless verification runs in the release workflow.
