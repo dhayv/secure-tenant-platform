@@ -1,5 +1,6 @@
 {
-  "sourceCommit": "e90adbc85e4b91cb2b5b2ccef71e6f0f54aa58bf",
+  "sourceCommit": "7747124ffa28969d0783ab3d600f470c9e72ee77",
   "imageRepository": "637423581329.dkr.ecr.us-east-1.amazonaws.com/aws-eks-ops-foundation-dev-ecr",
-  "imageDigest": "sha256:398f8a535aee83ad593816d0f59272117f9e2a342e5aaf0f0d1da5ed82f0c133"
+  "imageDigest": "sha256:0833f543d31134874bec6f831c65fecb07bf4c9858bde50cedd77740a2a9961c",
+  "modelDigest": "sha256:3ad2ed54a55892fd0395922b48aba68df89322d9e319a696db66e2d8b0594732"
 }
