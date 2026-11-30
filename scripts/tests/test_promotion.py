@@ -9,10 +9,11 @@ from unittest.mock import patch
 SCRIPT = Path(__file__).resolve().parents[1] / 'promote-release.py'
 SOURCE = 'a' * 40
 DIGEST = 'sha256:' + 'b' * 64
+MODEL = 'sha256:' + 'd' * 64
 
 
 class PromotionTests(unittest.TestCase):
-    def execute(self, main=SOURCE, existing=False, digest=DIGEST):
+    def execute(self, main=SOURCE, existing=False, digest=DIGEST, model=MODEL):
         calls = []
 
         def command(args, **kwargs):
@@ -30,6 +31,7 @@ class PromotionTests(unittest.TestCase):
                 Path('gitops/platform').mkdir(parents=True)
                 env = dict(GITHUB_REPOSITORY='example/repo', SOURCE_SHA=SOURCE,
                            IMAGE_DIGEST=digest, IMAGE_REPOSITORY='example/app',
+                           MODEL_DIGEST=model,
                            RUNNER_TEMP=directory)
                 with patch.dict(os.environ, env), patch('subprocess.check_output', command):
                     try:
@@ -50,6 +52,11 @@ class PromotionTests(unittest.TestCase):
         self.assertIsInstance(error, AssertionError)
         self.assertEqual(calls, [])
 
+    def test_malformed_model_digest_never_reaches_github(self):
+        calls, record, error = self.execute(model='model-latest')
+        self.assertIsInstance(error, AssertionError)
+        self.assertEqual(calls, [])
+
     def test_existing_promotion_is_not_overwritten(self):
         calls, record, error = self.execute(existing=True)
         self.assertIsInstance(error, SystemExit)
@@ -59,7 +66,7 @@ class PromotionTests(unittest.TestCase):
         calls, record, error = self.execute()
         self.assertIsNone(error)
         self.assertEqual(record, dict(sourceCommit=SOURCE, imageDigest=DIGEST,
-                                     imageRepository='example/app'))
+                                     imageRepository='example/app', modelDigest=MODEL))
         self.assertEqual(calls[-1], ('gh', 'workflow', 'run', 'ci.yml', '--repo',
                                     'example/repo', '--ref', 'promote/' + SOURCE))
         self.assertFalse(any(call[:3] == ('gh', 'pr', 'merge') for call in calls))

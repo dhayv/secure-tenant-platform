@@ -1,0 +1,11 @@
+{
+  "schema": "dataset-manifest/v1",
+  "files": [
+    {
+      "path": "tickets.jsonl",
+      "sha256": "0a5ad7668e03a6213875080b8517546086ec153fd4a8a42a52c3a6d2427ee57b",
+      "bytes": 26525,
+      "records": 240
+    }
+  ]
+}

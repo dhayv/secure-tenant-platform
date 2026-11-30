@@ -36,6 +36,11 @@ spec:
               repository: {{ ($release.imageRepository | default .Values.image.repository) | quote }}
               tag: {{ .Values.image.tag | quote }}
               digest: {{ $release.imageDigest | default "" | quote }}
+            {{- with $release.modelDigest }}
+            # Which signed model artifact this release was promoted with.
+            podAnnotations:
+              release.platform/model-digest: {{ . | quote }}
+            {{- end }}
             verification:
               enabled: true
             tenant:

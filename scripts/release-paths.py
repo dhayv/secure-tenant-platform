@@ -22,7 +22,7 @@ else:
     # Fail closed for a force push or missing history rather than guessing a base.
     subprocess.run(['git', 'merge-base', '--is-ancestor', before, after], check=True)
     paths = subprocess.check_output(['git', 'diff', '--name-only', before, after], text=True)
-selected = any(path.startswith(('app/', 'helm/fastapi/')) or path in (
+selected = any(path.startswith(('app/', 'helm/fastapi/', 'model/')) or path in (
     'scripts/promote-release.py', 'scripts/release-paths.py', '.github/workflows/release.yml'
 ) for path in paths.splitlines())
 print('publish=' + str(selected).lower())

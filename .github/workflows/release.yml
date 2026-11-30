@@ -144,9 +144,86 @@ jobs:
             echo "\`$IMAGE\`"
           } >> "$GITHUB_STEP_SUMMARY"
 
+  model:
+    name: Train, gate, sign and attest the model
+    runs-on: ubuntu-latest
+    needs: eligible
+    if: needs.eligible.outputs.publish == 'true'
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+    environment: production # the AWS role trusts only this environment
+    permissions:
+      contents: read
+      id-token: write # AWS OIDC login and keyless signing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      # Manifest check, intake gate, training, evaluation and artifact scan.
+      # A failure in any of them leaves nothing to sign and nothing to promote.
+      - name: Run the model lane
+        working-directory: model
+        env:
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          uv sync --locked --no-dev
+          uv run --no-dev python -m modelsec.pipeline --out "$GITHUB_WORKSPACE/dist/model" --source-sha "$SOURCE_SHA"
+
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
+
+      - uses: oras-project/setup-oras@ac735097e22fe643015b0d19645f7c9a69942128 # v2.0.4
+
+      # The model is stored as an OCI artifact beside the image, under its own
+      # immutable tag, and is referred to by digest from here on.
+      - name: Push the model artifact
+        id: push
+        working-directory: dist/model
+        env:
+          REPOSITORY: ${{ steps.ecr.outputs.registry }}/${{ vars.ECR_REPO }}
+          TAG: model-${{ github.event.workflow_run.head_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          digest=$(oras push "$REPOSITORY:$TAG" \
+            --artifact-type application/vnd.secure-tenant-platform.model.v1 \
+            --format go-template='{{.digest}}' \
+            adapter.safetensors:application/vnd.safetensors \
+            dataset-manifest.json:application/json \
+            evaluation.json:application/json)
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          echo "MODEL=$REPOSITORY@$digest" >> "$GITHUB_ENV"
+
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Sign the model and attach the ML-BOM
+        run: |
+          cosign sign --yes "$MODEL"
+          cosign attest --yes --type cyclonedx --predicate dist/evidence/mlbom.cdx.json "$MODEL"
+
+      - name: Summary
+        run: |
+          {
+            echo "### Released model"
+            echo ""
+            echo "\`$MODEL\`"
+            echo ""
+            echo '```json'
+            cat dist/model/evaluation.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
   promote:
     name: Propose GitOps deployment
-    needs: image
+    needs: [image, model]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -162,4 +239,5 @@ jobs:
           SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
           IMAGE_REPOSITORY: ${{ needs.image.outputs.repository }}
           IMAGE_DIGEST: ${{ needs.image.outputs.digest }}
+          MODEL_DIGEST: ${{ needs.model.outputs.digest }}
         run: python3 scripts/promote-release.py

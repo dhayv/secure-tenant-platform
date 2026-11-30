@@ -94,6 +94,25 @@ jobs:
         with:
           category: /language:python
 
+  model:
+    name: Model lane (data gate, train, scan, evaluate)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: model
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - run: uv sync --locked
+      - name: Prove each gate rejects its bad case
+        run: uv run pytest -q
+      - name: Run the lane on the committed data (nothing is published from CI)
+        run: uv run python -m modelsec.pipeline --out "$RUNNER_TEMP/model-out/model" --source-sha "$GITHUB_SHA"
+
   iac:
     name: Terraform and Helm checks
     runs-on: ubuntu-latest

@@ -1,0 +1,240 @@
+{"text": "The analytics page fails to load after the latest update and the logs show a connection reset.", "label": "technical"}
+{"text": "The workflow page fails to load after the latest update after we changed nothing on our side.", "label": "technical"}
+{"text": "The invoice for March shows the wrong amount and I need this corrected.", "label": "billing"}
+{"text": "I was charged twice for my team subscription this month because the amount does not match the quote.", "label": "billing"}
+{"text": "Please remove a former billing contact from our workspace and it is blocking our team.", "label": "account"}
+{"text": "The dashboard crashes when I open analytics since yesterday.", "label": "technical"}
+{"text": "Why did my business renewal price increase for our finance team.", "label": "billing"}
+{"text": "I was charged twice for my enterprise subscription this month before the next billing cycle.", "label": "billing"}
+{"text": "Please remove a former editor from our workspace and the reset link has expired.", "label": "account"}
+{"text": "How do I change permissions for the viewer group so they can start work.", "label": "account"}
+{"text": "Two factor login is not working for our owner users and the reset link has expired.", "label": "account"}
+{"text": "Uploads to workflow hang at ninety percent since yesterday.", "label": "technical"}
+{"text": "The billing export integration stopped syncing data on every browser we tried.", "label": "technical"}
+{"text": "My card was declined when paying the business invoice as soon as possible.", "label": "billing"}
+{"text": "I get a timeout error when running the reporting export for all users in our workspace.", "label": "technical"}
+{"text": "Can you apply the discount code to my June bill before the next billing cycle.", "label": "billing"}
+{"text": "How do I change permissions for the viewer group before the audit next week.", "label": "account"}
+{"text": "The billing export search returns no results after we changed nothing on our side.", "label": "technical"}
+{"text": "I need a receipt for the January payment and I need this corrected.", "label": "billing"}
+{"text": "I need a receipt for the March payment before the next billing cycle.", "label": "billing"}
+{"text": "I cannot reset the password for my owner account and it is blocking our team.", "label": "account"}
+{"text": "I need a receipt for the January payment because the amount does not match the quote.", "label": "billing"}
+{"text": "How do I change permissions for the editor group and it is blocking our team.", "label": "account"}
+{"text": "I cannot reset the password for my admin account so they can start work.", "label": "account"}
+{"text": "I get a timeout error when running the billing export export on every browser we tried.", "label": "technical"}
+{"text": "I was charged twice for my business subscription this month because the amount does not match the quote.", "label": "billing"}
+{"text": "Please remove a former owner from our workspace so they can start work.", "label": "account"}
+{"text": "Please remove a former editor from our workspace and it is blocking our team.", "label": "account"}
+{"text": "The tax on my enterprise invoice looks incorrect as soon as possible.", "label": "billing"}
+{"text": "Can you apply the discount code to my September bill as soon as possible.", "label": "billing"}
+{"text": "Can you apply the discount code to my March bill as soon as possible.", "label": "billing"}
+{"text": "Two factor login is not working for our editor users as they have left the company.", "label": "account"}
+{"text": "The invoice for September shows the wrong amount before the next billing cycle.", "label": "billing"}
+{"text": "Please remove a former admin from our workspace and the reset link has expired.", "label": "account"}
+{"text": "My viewer account is locked after too many attempts before the audit next week.", "label": "account"}
+{"text": "I get a timeout error when running the analytics export since yesterday.", "label": "technical"}
+{"text": "The single sign on integration stopped syncing data on every browser we tried.", "label": "technical"}
+{"text": "Why did my starter renewal price increase and I need this corrected.", "label": "billing"}
+{"text": "How do I change the email on my viewer profile and it is blocking our team.", "label": "account"}
+{"text": "API requests to data import return a 500 error since yesterday.", "label": "technical"}
+{"text": "The data import report shows stale data on every browser we tried.", "label": "technical"}
+{"text": "The analytics page fails to load after the latest update after we changed nothing on our side.", "label": "technical"}
+{"text": "The invoice for June shows the wrong amount because the amount does not match the quote.", "label": "billing"}
+{"text": "Please remove a former owner from our workspace before the audit next week.", "label": "account"}
+{"text": "API requests to workflow return a 500 error for all users in our workspace.", "label": "technical"}
+{"text": "I need a receipt for the June payment because the amount does not match the quote.", "label": "billing"}
+{"text": "I was charged twice for my enterprise subscription this month as soon as possible.", "label": "billing"}
+{"text": "The single sign on page fails to load after the latest update and the logs show a connection reset.", "label": "technical"}
+{"text": "My owner account is locked after too many attempts so they can start work.", "label": "account"}
+{"text": "The dashboard crashes when I open single sign on since yesterday.", "label": "technical"}
+{"text": "How do I change permissions for the billing contact group so they can start work.", "label": "account"}
+{"text": "My card was declined when paying the business invoice before the next billing cycle.", "label": "billing"}
+{"text": "My admin account is locked after too many attempts and the reset link has expired.", "label": "account"}
+{"text": "I get a timeout error when running the analytics export for all users in our workspace.", "label": "technical"}
+{"text": "The single sign on report shows stale data on every browser we tried.", "label": "technical"}
+{"text": "My editor account is locked after too many attempts as they have left the company.", "label": "account"}
+{"text": "I need a receipt for the September payment before the next billing cycle.", "label": "billing"}
+{"text": "The data import report shows stale data for all users in our workspace.", "label": "technical"}
+{"text": "I need to transfer ownership to another owner and it is blocking our team.", "label": "account"}
+{"text": "The invoice for November shows the wrong amount for our finance team.", "label": "billing"}
+{"text": "Why did my starter renewal price increase because the amount does not match the quote.", "label": "billing"}
+{"text": "I need to transfer ownership to another billing contact so they can start work.", "label": "account"}
+{"text": "Uploads to analytics hang at ninety percent after we changed nothing on our side.", "label": "technical"}
+{"text": "Please add a new editor user to our workspace and it is blocking our team.", "label": "account"}
+{"text": "Two factor login is not working for our owner users before the audit next week.", "label": "account"}
+{"text": "The invoice for January shows the wrong amount before the next billing cycle.", "label": "billing"}
+{"text": "I was charged twice for my business subscription this month before the next billing cycle.", "label": "billing"}
+{"text": "The data import page fails to load after the latest update since yesterday.", "label": "technical"}
+{"text": "I cannot reset the password for my editor account and it is blocking our team.", "label": "account"}
+{"text": "I was charged twice for my team subscription this month for our finance team.", "label": "billing"}
+{"text": "Can you apply the discount code to my January bill and I need this corrected.", "label": "billing"}
+{"text": "Why did my business renewal price increase because the amount does not match the quote.", "label": "billing"}
+{"text": "I get a timeout error when running the single sign on export on every browser we tried.", "label": "technical"}
+{"text": "The reporting integration stopped syncing data since yesterday.", "label": "technical"}
+{"text": "The tax on my enterprise invoice looks incorrect and I need this corrected.", "label": "billing"}
+{"text": "Please refund the duplicate payment on my starter plan as soon as possible.", "label": "billing"}
+{"text": "How do I change the email on my billing contact profile and the reset link has expired.", "label": "account"}
+{"text": "The workflow report shows stale data since yesterday.", "label": "technical"}
+{"text": "I get a timeout error when running the workflow export since yesterday.", "label": "technical"}
+{"text": "I cannot reset the password for my viewer account so they can start work.", "label": "account"}
+{"text": "API requests to single sign on return a 500 error for all users in our workspace.", "label": "technical"}
+{"text": "The tax on my starter invoice looks incorrect before the next billing cycle.", "label": "billing"}
+{"text": "The workflow search returns no results on every browser we tried.", "label": "technical"}
+{"text": "The analytics integration stopped syncing data and the logs show a connection reset.", "label": "technical"}
+{"text": "How do I change permissions for the editor group before the audit next week.", "label": "account"}
+{"text": "Please refund the duplicate payment on my business plan for our finance team.", "label": "billing"}
+{"text": "The single sign on report shows stale data since yesterday.", "label": "technical"}
+{"text": "Uploads to workflow hang at ninety percent after we changed nothing on our side.", "label": "technical"}
+{"text": "Please remove a former viewer from our workspace so they can start work.", "label": "account"}
+{"text": "Uploads to billing export hang at ninety percent for all users in our workspace.", "label": "technical"}
+{"text": "I need a receipt for the November payment because the amount does not match the quote.", "label": "billing"}
+{"text": "I cannot reset the password for my billing contact account before the audit next week.", "label": "account"}
+{"text": "I need a receipt for the June payment as soon as possible.", "label": "billing"}
+{"text": "Please refund the duplicate payment on my enterprise plan and I need this corrected.", "label": "billing"}
+{"text": "The reporting page fails to load after the latest update on every browser we tried.", "label": "technical"}
+{"text": "How do I change the email on my billing contact profile so they can start work.", "label": "account"}
+{"text": "Please refund the duplicate payment on my business plan as soon as possible.", "label": "billing"}
+{"text": "I need to transfer ownership to another admin as they have left the company.", "label": "account"}
+{"text": "Can you apply the discount code to my November bill because the amount does not match the quote.", "label": "billing"}
+{"text": "Please add a new owner user to our workspace as they have left the company.", "label": "account"}
+{"text": "Why did my business renewal price increase before the next billing cycle.", "label": "billing"}
+{"text": "My card was declined when paying the team invoice before the next billing cycle.", "label": "billing"}
+{"text": "My card was declined when paying the business invoice for our finance team.", "label": "billing"}
+{"text": "The workflow search returns no results since yesterday.", "label": "technical"}
+{"text": "The dashboard crashes when I open workflow after we changed nothing on our side.", "label": "technical"}
+{"text": "Please refund the duplicate payment on my team plan as soon as possible.", "label": "billing"}
+{"text": "How do I change the email on my billing contact profile before the audit next week.", "label": "account"}
+{"text": "The reporting report shows stale data for all users in our workspace.", "label": "technical"}
+{"text": "Two factor login is not working for our viewer users before the audit next week.", "label": "account"}
+{"text": "API requests to analytics return a 500 error for all users in our workspace.", "label": "technical"}
+{"text": "I was charged twice for my team subscription this month and I need this corrected.", "label": "billing"}
+{"text": "How do I change the email on my editor profile and the reset link has expired.", "label": "account"}
+{"text": "I get a timeout error when running the reporting export since yesterday.", "label": "technical"}
+{"text": "Uploads to analytics hang at ninety percent for all users in our workspace.", "label": "technical"}
+{"text": "The invoice for January shows the wrong amount for our finance team.", "label": "billing"}
+{"text": "Two factor login is not working for our editor users before the audit next week.", "label": "account"}
+{"text": "The analytics integration stopped syncing data for all users in our workspace.", "label": "technical"}
+{"text": "Why did my enterprise renewal price increase before the next billing cycle.", "label": "billing"}
+{"text": "Why did my team renewal price increase as soon as possible.", "label": "billing"}
+{"text": "I was charged twice for my starter subscription this month for our finance team.", "label": "billing"}
+{"text": "I cannot reset the password for my viewer account as they have left the company.", "label": "account"}
+{"text": "I cannot reset the password for my viewer account and it is blocking our team.", "label": "account"}
+{"text": "Why did my starter renewal price increase as soon as possible.", "label": "billing"}
+{"text": "Please add a new viewer user to our workspace and the reset link has expired.", "label": "account"}
+{"text": "Two factor login is not working for our admin users and it is blocking our team.", "label": "account"}
+{"text": "The tax on my starter invoice looks incorrect and I need this corrected.", "label": "billing"}
+{"text": "Why did my enterprise renewal price increase for our finance team.", "label": "billing"}
+{"text": "The dashboard crashes when I open reporting since yesterday.", "label": "technical"}
+{"text": "The tax on my enterprise invoice looks incorrect for our finance team.", "label": "billing"}
+{"text": "The dashboard crashes when I open workflow since yesterday.", "label": "technical"}
+{"text": "Please remove a former viewer from our workspace and the reset link has expired.", "label": "account"}
+{"text": "The dashboard crashes when I open billing export after we changed nothing on our side.", "label": "technical"}
+{"text": "I need a receipt for the September payment as soon as possible.", "label": "billing"}
+{"text": "I need to transfer ownership to another admin before the audit next week.", "label": "account"}
+{"text": "I was charged twice for my enterprise subscription this month because the amount does not match the quote.", "label": "billing"}
+{"text": "I need a receipt for the November payment before the next billing cycle.", "label": "billing"}
+{"text": "Two factor login is not working for our viewer users and the reset link has expired.", "label": "account"}
+{"text": "My card was declined when paying the enterprise invoice before the next billing cycle.", "label": "billing"}
+{"text": "Please refund the duplicate payment on my starter plan and I need this corrected.", "label": "billing"}
+{"text": "Please add a new billing contact user to our workspace and the reset link has expired.", "label": "account"}
+{"text": "How do I change the email on my viewer profile as they have left the company.", "label": "account"}
+{"text": "My admin account is locked after too many attempts before the audit next week.", "label": "account"}
+{"text": "How do I change the email on my admin profile as they have left the company.", "label": "account"}
+{"text": "The invoice for March shows the wrong amount before the next billing cycle.", "label": "billing"}
+{"text": "Two factor login is not working for our admin users and the reset link has expired.", "label": "account"}
+{"text": "The reporting report shows stale data after we changed nothing on our side.", "label": "technical"}
+{"text": "Please add a new viewer user to our workspace and it is blocking our team.", "label": "account"}
+{"text": "Two factor login is not working for our owner users as they have left the company.", "label": "account"}
+{"text": "My billing contact account is locked after too many attempts before the audit next week.", "label": "account"}
+{"text": "I need to transfer ownership to another viewer as they have left the company.", "label": "account"}
+{"text": "The data import integration stopped syncing data after we changed nothing on our side.", "label": "technical"}
+{"text": "Please refund the duplicate payment on my starter plan for our finance team.", "label": "billing"}
+{"text": "I cannot reset the password for my admin account and it is blocking our team.", "label": "account"}
+{"text": "The dashboard crashes when I open reporting on every browser we tried.", "label": "technical"}
+{"text": "The dashboard crashes when I open single sign on after we changed nothing on our side.", "label": "technical"}
+{"text": "Why did my starter renewal price increase before the next billing cycle.", "label": "billing"}
+{"text": "Two factor login is not working for our billing contact users and it is blocking our team.", "label": "account"}
+{"text": "Can you apply the discount code to my September bill for our finance team.", "label": "billing"}
+{"text": "The tax on my enterprise invoice looks incorrect because the amount does not match the quote.", "label": "billing"}
+{"text": "Can you apply the discount code to my March bill and I need this corrected.", "label": "billing"}
+{"text": "The single sign on search returns no results since yesterday.", "label": "technical"}
+{"text": "Why did my enterprise renewal price increase and I need this corrected.", "label": "billing"}
+{"text": "Uploads to single sign on hang at ninety percent for all users in our workspace.", "label": "technical"}
+{"text": "I need a receipt for the June payment before the next billing cycle.", "label": "billing"}
+{"text": "Please refund the duplicate payment on my business plan before the next billing cycle.", "label": "billing"}
+{"text": "Uploads to single sign on hang at ninety percent and the logs show a connection reset.", "label": "technical"}
+{"text": "The billing export page fails to load after the latest update for all users in our workspace.", "label": "technical"}
+{"text": "The tax on my enterprise invoice looks incorrect before the next billing cycle.", "label": "billing"}
+{"text": "I need to transfer ownership to another billing contact and the reset link has expired.", "label": "account"}
+{"text": "The tax on my starter invoice looks incorrect for our finance team.", "label": "billing"}
+{"text": "How do I change the email on my editor profile as they have left the company.", "label": "account"}
+{"text": "My billing contact account is locked after too many attempts and the reset link has expired.", "label": "account"}
+{"text": "Can you apply the discount code to my January bill as soon as possible.", "label": "billing"}
+{"text": "Why did my enterprise renewal price increase because the amount does not match the quote.", "label": "billing"}
+{"text": "Please refund the duplicate payment on my business plan and I need this corrected.", "label": "billing"}
+{"text": "I need a receipt for the January payment for our finance team.", "label": "billing"}
+{"text": "Uploads to reporting hang at ninety percent since yesterday.", "label": "technical"}
+{"text": "I need a receipt for the September payment and I need this corrected.", "label": "billing"}
+{"text": "API requests to data import return a 500 error for all users in our workspace.", "label": "technical"}
+{"text": "The tax on my starter invoice looks incorrect because the amount does not match the quote.", "label": "billing"}
+{"text": "How do I change the email on my billing contact profile as they have left the company.", "label": "account"}
+{"text": "The single sign on report shows stale data after we changed nothing on our side.", "label": "technical"}
+{"text": "I get a timeout error when running the data import export since yesterday.", "label": "technical"}
+{"text": "How do I change permissions for the admin group so they can start work.", "label": "account"}
+{"text": "How do I change the email on my billing contact profile and it is blocking our team.", "label": "account"}
+{"text": "The invoice for November shows the wrong amount as soon as possible.", "label": "billing"}
+{"text": "The reporting integration stopped syncing data on every browser we tried.", "label": "technical"}
+{"text": "API requests to billing export return a 500 error for all users in our workspace.", "label": "technical"}
+{"text": "API requests to billing export return a 500 error after we changed nothing on our side.", "label": "technical"}
+{"text": "Please add a new editor user to our workspace as they have left the company.", "label": "account"}
+{"text": "Two factor login is not working for our editor users and it is blocking our team.", "label": "account"}
+{"text": "The data import page fails to load after the latest update after we changed nothing on our side.", "label": "technical"}
+{"text": "How do I change the email on my editor profile so they can start work.", "label": "account"}
+{"text": "I get a timeout error when running the billing export export since yesterday.", "label": "technical"}
+{"text": "Please refund the duplicate payment on my enterprise plan as soon as possible.", "label": "billing"}
+{"text": "Uploads to workflow hang at ninety percent for all users in our workspace.", "label": "technical"}
+{"text": "How do I change permissions for the admin group before the audit next week.", "label": "account"}
+{"text": "How do I change permissions for the owner group as they have left the company.", "label": "account"}
+{"text": "The analytics search returns no results on every browser we tried.", "label": "technical"}
+{"text": "My viewer account is locked after too many attempts so they can start work.", "label": "account"}
+{"text": "The workflow integration stopped syncing data and the logs show a connection reset.", "label": "technical"}
+{"text": "Please refund the duplicate payment on my enterprise plan before the next billing cycle.", "label": "billing"}
+{"text": "How do I change the email on my owner profile so they can start work.", "label": "account"}
+{"text": "The invoice for June shows the wrong amount for our finance team.", "label": "billing"}
+{"text": "The dashboard crashes when I open billing export since yesterday.", "label": "technical"}
+{"text": "The dashboard crashes when I open reporting after we changed nothing on our side.", "label": "technical"}
+{"text": "My card was declined when paying the starter invoice before the next billing cycle.", "label": "billing"}
+{"text": "The reporting integration stopped syncing data after we changed nothing on our side.", "label": "technical"}
+{"text": "API requests to data import return a 500 error and the logs show a connection reset.", "label": "technical"}
+{"text": "Can you apply the discount code to my November bill as soon as possible.", "label": "billing"}
+{"text": "Please add a new viewer user to our workspace before the audit next week.", "label": "account"}
+{"text": "My viewer account is locked after too many attempts and it is blocking our team.", "label": "account"}
+{"text": "The reporting page fails to load after the latest update since yesterday.", "label": "technical"}
+{"text": "The billing export search returns no results for all users in our workspace.", "label": "technical"}
+{"text": "Why did my enterprise renewal price increase as soon as possible.", "label": "billing"}
+{"text": "Two factor login is not working for our billing contact users as they have left the company.", "label": "account"}
+{"text": "The workflow integration stopped syncing data since yesterday.", "label": "technical"}
+{"text": "How do I change the email on my admin profile before the audit next week.", "label": "account"}
+{"text": "Two factor login is not working for our owner users and it is blocking our team.", "label": "account"}
+{"text": "API requests to workflow return a 500 error since yesterday.", "label": "technical"}
+{"text": "Please remove a former viewer from our workspace and it is blocking our team.", "label": "account"}
+{"text": "The billing export report shows stale data since yesterday.", "label": "technical"}
+{"text": "Please remove a former admin from our workspace before the audit next week.", "label": "account"}
+{"text": "Can you apply the discount code to my January bill before the next billing cycle.", "label": "billing"}
+{"text": "The dashboard crashes when I open analytics after we changed nothing on our side.", "label": "technical"}
+{"text": "The data import search returns no results and the logs show a connection reset.", "label": "technical"}
+{"text": "The billing export report shows stale data and the logs show a connection reset.", "label": "technical"}
+{"text": "Please add a new owner user to our workspace and it is blocking our team.", "label": "account"}
+{"text": "API requests to data import return a 500 error on every browser we tried.", "label": "technical"}
+{"text": "I need to transfer ownership to another viewer so they can start work.", "label": "account"}
+{"text": "API requests to single sign on return a 500 error on every browser we tried.", "label": "technical"}
+{"text": "Please add a new billing contact user to our workspace before the audit next week.", "label": "account"}
+{"text": "I cannot reset the password for my owner account as they have left the company.", "label": "account"}
+{"text": "I need to transfer ownership to another editor so they can start work.", "label": "account"}
+{"text": "Uploads to data import hang at ninety percent since yesterday.", "label": "technical"}
+{"text": "I need a receipt for the March payment and I need this corrected.", "label": "billing"}
+{"text": "The reporting report shows stale data on every browser we tried.", "label": "technical"}
+{"text": "The billing export page fails to load after the latest update since yesterday.", "label": "technical"}
+{"text": "I need to transfer ownership to another owner and the reset link has expired.", "label": "account"}
+{"text": "The workflow search returns no results and the logs show a connection reset.", "label": "technical"}
