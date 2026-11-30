@@ -17,7 +17,7 @@ signer:
 
 # Audit reports violations without blocking. Switch to Deny once the report
 # shows the signed image passing.
-policyMode: Audit
+policyMode: Deny
 
 kyverno:
   chartVersion: 3.10.0
