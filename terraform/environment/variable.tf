@@ -59,3 +59,9 @@ variable "ecr_force_delete" {
   type        = bool
   default     = false
 }
+
+variable "ecr_enhanced_scanning" {
+  description = "Turn on ECR enhanced scanning for the platform repository. This enables Amazon Inspector for ECR in the account and changes the registry-wide scan type."
+  type        = bool
+  default     = false
+}

@@ -58,8 +58,9 @@ module "eks" {
 module "ecr" {
   source = "../modules/ecr"
 
-  ecr_name     = "${local.name_prefix}-ecr"
-  force_delete = var.ecr_force_delete
+  ecr_name          = "${local.name_prefix}-ecr"
+  force_delete      = var.ecr_force_delete
+  enhanced_scanning = var.ecr_enhanced_scanning
 
   tags = local.tags
 }

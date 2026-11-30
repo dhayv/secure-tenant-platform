@@ -10,7 +10,13 @@ module "this" {
   # Registry Scanning Configuration
   manage_registry_scanning_configuration = true
   repository_encryption_type             = "AES256"
-  registry_scan_type                     = "BASIC"
+  # Enhanced scanning is registry-wide and is run by Amazon Inspector. The rule
+  # limits it to this repository; other repositories in the account are not scanned.
+  registry_scan_type = var.enhanced_scanning ? "ENHANCED" : "BASIC"
+  registry_scan_rules = var.enhanced_scanning ? [{
+    scan_frequency = "CONTINUOUS_SCAN"
+    filter         = [{ filter = var.ecr_name, filter_type = "WILDCARD" }]
+  }] : null
 
   repository_lifecycle_policy = jsonencode({
     rules = [

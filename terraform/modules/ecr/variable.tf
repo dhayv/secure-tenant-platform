@@ -14,3 +14,9 @@ variable "force_delete" {
   type        = bool
   default     = false
 }
+
+variable "enhanced_scanning" {
+  description = "Use ECR enhanced scanning (operated by Amazon Inspector, billed per image) for this repository instead of basic scan on push."
+  type        = bool
+  default     = false
+}
