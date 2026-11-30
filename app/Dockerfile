@@ -1,30 +1,30 @@
-FROM python:3.13-slim-trixie
+# syntax=docker/dockerfile:1
+# Base: Docker Hardened Images (dhi.io, login required). The build stage has a
+# shell and package tooling; the runtime stage has neither and runs as nonroot.
 
-# Apply OS patches and remove pip; dependencies are installed with uv.
-RUN apt-get update && apt-get upgrade -y --no-install-recommends && \
-    rm -rf /var/lib/apt/lists/* && \
-    pip uninstall -y pip
+# === Build stage: resolve dependencies into a virtual environment ===
+FROM dhi.io/python:3.13-debian13-dev AS build
 
-# Install uv.
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/uv
 
-# Match the UID used by the Helm chart.
-RUN groupadd --system --gid 1001 appgroup && \
-    useradd --system --uid 1001 --gid appgroup --create-home appuser
-
-# Install the application dependencies.
 WORKDIR /app
-ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_NO_DEV=1
+# Use the image's own interpreter so the venv resolves in the runtime stage.
+ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_NO_DEV=1 UV_PYTHON_DOWNLOADS=never
 
-
-# Dependencies first, so this layer caches until the lockfile changes
+# Dependencies first, so this layer caches until the lockfile changes.
 COPY pyproject.toml uv.lock .python-version ./
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-install-project
 
+COPY . .
 
-COPY --chown=appuser:appgroup . .
+# === Runtime stage: no shell, no package manager ===
+FROM dhi.io/python:3.13-debian13
 
-USER 1001
+WORKDIR /app
+COPY --from=build /app /app
+
+# The image's built-in nonroot user; the Helm chart sets the same UID.
+USER 65532
 EXPOSE 8000
 CMD ["/app/.venv/bin/fastapi", "run", "/app/main.py", "--port", "8000", "--host", "0.0.0.0"]
